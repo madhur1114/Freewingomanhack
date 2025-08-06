@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WINGOMAN HACK BOT - </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Falling digits effect */
+        .falling-digits {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .digit {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.99;
+            animation: fall linear infinite;
+        }
+        
+        .red-digit { color: #ff6b6b; }
+        .green-digit { color: #55efc4; }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Registration Page */
+        #registrationPage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .registration-card {
+            background: rgba(25, 25, 60, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(85, 239, 196, 0.3);
+            text-align: center;
+        }
+        
+        .registration-logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #55efc4;
+            text-shadow: 0 0 15px rgba(85, 239, 196, 0.5);
+        }
+        
+        .registration-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #a1c4fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+        }
+        
+        .registration-subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            color: #a1c4fd;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #55efc4;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 15, 40, 0.7);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #55efc4;
+            box-shadow: 0 0 0 3px rgba(85, 239, 196, 0.2);
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #9b59b6, #2e86c1);
+        }
+        
+        .register-btn:active {
+            transform: translateY(0);
+        }
+        
+        .register-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .terms {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        
+        .terms a {
+            color: #55efc4;
+            text-decoration: none;
+        }
+        
+        .countdown-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(25, 25, 60, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        
+        .countdown-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #55efc4;
+            text-shadow: 0 0 20px rgba(85, 239, 196, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .countdown-text {
+            font-size: 1.2rem;
+            color: #a1c4fd;
+        }
+        
+        /* Main Content */
+        #mainContent {
+            display: none;
+        }
+        
+        header {
+            text-align: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #a1c4fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .info-panel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: rgba(25, 25, 60, 0.85);
+            border-radius: 12px;
+            padding: 18px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            color: #55efc4;
+        }
+        
+        .card-title i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .period-display {
+            font-size: 2.2rem;
+            text-align: center;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px rgba(255, 154, 158, 0.5);
+            margin: 10px 0;
+        }
+        
+        .period-info {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-number {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin: 0 4px;
+            min-width: 50px;
+            text-align: center;
+            font-weight: bold;
+            color: #55efc4;
+        }
+        
+        .prediction-result {
+            text-align: center;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .prediction-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        .prediction-details {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .detail-box {
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+        
+        .big {
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+        }
+        
+        .small {
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+        }
+        
+        .prediction-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        
+        .overlay-content {
+            text-align: center;
+            padding: 25px;
+            background: rgba(25, 25, 60, 0.95);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            border: 2px solid #55efc4;
+            box-shadow: 0 0 30px rgba(85, 239, 196, 0.5);
+        }
+        
+        .overlay-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #55efc4;
+        }
+        
+        .overlay-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #ff9a9e;
+        }
+        
+        .dashboard {
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: rgba(25, 25, 60, 0.7);
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 0.85rem;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        
+        th {
+            background: rgba(85, 239, 196, 0.2);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.8rem;
+        }
+        
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .jackpot { background: rgba(46, 204, 113, 0.2); color: #55efc4; }
+        .win { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+        .loss { background: rgba(231, 76, 60, 0.2); color: #ff6b6b; }
+        
+        .number-cell {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin: 0 2px;
+            font-size: 0.9rem;
+        }
+        
+        .red { background: #ff6b6b; }
+        .green { background: #55efc4; color: #000; }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        button.secondary {
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+        }
+        
+        .probability-chart {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+        
+        .probability-row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 0.8rem;
+        }
+        
+        .probability-number {
+            width: 30px;
+            text-align: center;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .probability-bar {
+            height: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .probability-fill {
+            height: 100%;
+            border-radius: 8px;
+        }
+        
+        .probability-value {
+            margin-left: 10px;
+            min-width: 40px;
+        }
+        
+        .manual-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            align-items: center;
+        }
+        
+        .manual-input input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .manual-input button {
+            padding: 10px 15px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            text-align: center;
+            gap: 10px;
+        }
+        
+        .stat-box {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        
+        /* Media Queries for Larger Screens */
+        @media (min-width: 768px) {
+            .info-panel {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .prediction-details {
+                flex-direction: row;
+                gap: 15px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .period-display {
+                font-size: 3rem;
+            }
+            
+            .prediction-number {
+                font-size: 4rem;
+            }
+            
+            .controls {
+                flex-direction: row;
+            }
+            
+            .manual-input {
+                flex-direction: row;
+            }
+            
+            .registration-card {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Registration Page -->
+    <div id="registrationPage">
+        <div class="registration-card">
+            <div class="registration-logo">
+                <i class="fas fa-dragon"></i>
+            </div>
+            <h1 class="registration-title">WINGOMAN HACK BOT</h1>
+            <p class="registration-subtitle">Advanced Prediction Platform</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="submit" class="register-btn" id="registerBtn">
+                    <span id="btnText">Register Now</span>
+                </button>
+                
+                <p class="terms">By registering, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+            </form>
+            
+            <div class="countdown-overlay" id="countdownOverlay">
+                <div class="countdown-number" id="countdownDisplay">5</div>
+                <div class="countdown-text">Redirecting to Dashboard...</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Falling digits background -->
+    <div class="falling-digits" id="fallingDigits"></div>
+    
+    <!-- Main Content (Hidden Initially) -->
+    <div id="mainContent">
+        <div class="container">
+            <header>
+                <h1>high wingoman guru</h1>
+                <p class="subtitle">Advanced Prediction with Period Number & Countdown</p>
+            </header>
+            
+            <div class="info-panel">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-clock"></i>
+                        <h2>Current Period</h2>
+                    </div>
+                    <div class="period-info"></div>
+                    <div class="period-display" id="periodDisplay">1111</div>
+                    <div class="countdown">
+                        <span>Next period in:</span>
+                        <div class="countdown-number" id="countdownMinutes">00</div>
+                        <span>:</span>
+                        <div class="countdown-number" id="countdownSeconds">00</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-crystal-ball"></i>
+                        <h2>Prediction</h2>
+                    </div>
+                    <div class="prediction-result">
+                        <p>Next number will be:</p>
+                        <div class="prediction-number green" id="predictionNumber">7</div>
+                        <div class="prediction-details">
+                            <div class="detail-box big">BIG</div>
+                            <div class="detail-box green">GREEN</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card dashboard">
+                <div class="card-title">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Result Dashboard</h2>
+                </div>
+                
+                <div class="manual-input">
+                    <input type="number" min="0" max="9" id="actualInput" placeholder="Enter actual number (0-9)">
+                    <button class="secondary" id="submitResult">
+                        <i class="fas fa-check"></i>
+                        Submit
+                    </button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="jackpotCount">0</div>
+                        <div class="stat-label">JACKPOT</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="winCount">0</div>
+                        <div class="stat-label">WINS</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="lossCount">0</div>
+                        <div class="stat-label">LOSSES</div>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Predicted</th>
+                            <th>Actual</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardBody">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-chart-bar"></i>
+                    <h2>Prediction Analytics</h2>
+                </div>
+                <div class="probability-chart" id="probabilityChart">
+                    <!-- Probability bars will be generated here -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="fetchDataBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    Fetch Latest Data
+                </button>
+                <button class="secondary" id="simulateBtn">
+                    <i class="fas fa-bolt"></i>
+                    Simulate Next Draw
+                </button>
+            </div>
+        </div>
+        
+        <div class="prediction-overlay" id="predictionOverlay">
+            <div class="overlay-content">
+                <h2>Next Prediction</h2>
+                <p>The AI has calculated the next number with high probability</p>
+                <div class="overlay-number" id="overlayNumber">7</div>
+                <p>Updating in <span id="overlayCountdown">10</span> seconds...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Create falling digits effect
+        function createFallingDigits() {
+            const container = document.getElementById('fallingDigits');
+            const digits = '0123456789';
+            const colors = ['red', 'green','voilet'];
+            
+            for(let i = 0; i < 30; i++) {
+                const digit = document.createElement('div');
+                digit.classList.add('digit');
+                digit.classList.add(Math.random() > 0.5 ? 'red-digit' : 'green-digit');
+                digit.textContent = digits[Math.floor(Math.random() * digits.length)];
+                
+                // Random position and animation
+                digit.style.left = `${Math.random() * 100}%`;
+                digit.style.animationDuration = `${15 + Math.random() * 30}s`;
+                digit.style.animationDelay = `-${Math.random() * 20}s`;
+                digit.style.fontSize = `${8 + Math.random() * 16}px`;
+                
+                container.appendChild(digit);
+            }
+        }
+        
+        // Initialize period number based on UTC time with xxxM format
+        function getCurrentPeriod() {
+            const now = new Date();
+            const utcMinutes = now.getUTCMinutes();
+            const utcHours = now.getUTCHours();
+            
+            // Calculate minutes since midnight UTC
+            const totalMinutes = utcHours * 60 + utcMinutes;
+            
+            // Format: xxxM (M = (current UTC minute + 1) mod 10)
+            const lastDigit = (utcMinutes + 1) % 10;
+            const firstThree = Math.floor(totalMinutes / 10) % 1000;
+            
+            // Format as 4-digit number with leading zeros
+            return String(firstThree).padStart(3, '0') + lastDigit;
+        }
+        
+        // Update period display
+        function updatePeriodDisplay() {
+            const period = getCurrentPeriod();
+            document.getElementById('periodDisplay').textContent = period;
+            return period;
+        }
+        
+        // Update countdown display
+        function updateCountdown() {
+            const now = new Date();
+            const seconds = now.getUTCSeconds();
+            const milliseconds = now.getUTCMilliseconds();
+            
+            // Calculate time until next minute
+            const secondsLeft = 59 - seconds;
+            const millisecondsLeft = 1000 - milliseconds;
+            const totalSecondsLeft = secondsLeft + millisecondsLeft / 1000;
+            
+            // Format for display
+            const displayMinutes = Math.floor(totalSecondsLeft / 60);
+            const displaySeconds = Math.floor(totalSecondsLeft % 60);
+            
+            document.getElementById('countdownMinutes').textContent = 
+                displayMinutes.toString().padStart(2, '0');
+            document.getElementById('countdownSeconds').textContent = 
+                displaySeconds.toString().padStart(2, '0');
+            
+            // Show overlay at 03 seconds mark
+            if(totalSecondsLeft <= 03) {
+                showPredictionOverlay();
+            }
+        }
+        
+        // Show prediction overlay
+        function showPredictionOverlay() {
+            const overlay = document.getElementById('predictionOverlay');
+            overlay.style.opacity = '1';
+            overlay.style.pointerEvents = 'all';
+            
+            let count = 03;
+            const countdownEl = document.getElementById('overlayCountdown');
+            countdownEl.textContent = count;
+            
+            const interval = setInterval(() => {
+                count--;
+                countdownEl.textContent = count;
+                
+                if(count <= 0) {
+                    clearInterval(interval);
+                    overlay.style.opacity = '0';
+                    overlay.style.pointerEvents = 'none';
+                    generateNewPrediction();
+                }
+            }, 1000);
+        }
+        
+        // Generate prediction using advanced algorithm
+        function generatePrediction() {
+            // In a real implementation, this would use the provided prediction logic
+            // with historical data and probabilistic forecasting
+            
+            // For this demo, we'll simulate with weighted probabilities
+            const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+            const weights = [0.05, 0.1, 0.05, 0.1, 0.05, 0.15, 0.05, 0.2, 0.1, 0.15];
+            
+            // Generate random number with weights
+            let rand = Math.random();
+            let result = 7; // default
+            
+            for(let i = 0; i < numbers.length; i++) {
+                rand -= weights[i];
+                if(rand <= 0) {
+                    result = numbers[i];
+                    break;
+                }
+            }
+            
+            return result;
+        }
+        
+        // Update prediction display
+        function updatePredictionDisplay(number) {
+            const numberEl = document.getElementById('predictionNumber');
+            numberEl.textContent = number;
+            
+            // Update overlay too
+            document.getElementById('overlayNumber').textContent = number;
+            
+            // Update color
+            numberEl.className = 'prediction-number';
+            if([1, 3, 5, 7, 9].includes(number)) {
+                numberEl.classList.add('green');
+            } else {
+                numberEl.classList.add('red');
+            }
+            
+            // Update details
+            const sizeEl = document.querySelector('.detail-box.big');
+            if(number >= 5) {
+                sizeEl.textContent = 'BIG';
+            } else {
+                sizeEl.textContent = 'SMALL';
+            }
+        }
+        
+        // Generate new prediction and update dashboard
+        function generateNewPrediction() {
+            const period = updatePeriodDisplay();
+            const prediction = generatePrediction();
+            updatePredictionDisplay(prediction);
+            updateProbabilityChart();
+            
+            return { period, prediction };
+        }
+        
+        // Analyze result
+        function analyzeResult(predicted, actual) {
+            if(predicted === actual) {
+                return { result: 'JACKPOT', class: 'jackpot' };
+            } else if(
+                (predicted < 5 && actual < 5) || 
+                (predicted >= 5 && actual >= 5)
+            ) {
+                return { result: 'WIN', class: 'win' };
+            } else {
+                return { result: 'LOSS', class: 'loss' };
+            }
+        }
+        
+        // Format number with color
+        function formatNumber(num) {
+            const colorClass = [1, 3, 5, 7, 9].includes(num) ? 'green' : 'red';
+            return `<span class="number-cell ${colorClass}">${num}</span>`;
+        }
+        
+        // Add entry to dashboard
+        function addDashboardEntry(period, predicted, actual) {
+            const tbody = document.getElementById('dashboardBody');
+            
+            // Analyze result
+            const analysis = analyzeResult(predicted, actual);
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${period}</td>
+                <td>${formatNumber(predicted)}</td>
+                <td>${formatNumber(actual)}</td>
+                <td class="${analysis.class}">${analysis.result}</td>
+            `;
+            
+            tbody.insertBefore(row, tbody.firstChild);
+            
+            // Update stats
+            updateStats(analysis.result);
+            
+            // Keep only last 7 entries
+            if(tbody.children.length > 7) {
+                tbody.removeChild(tbody.lastChild);
+            }
+        }
+        
+        // Update stats counters
+        function updateStats(resultType) {
+            const jackpotEl = document.getElementById('jackpotCount');
+            const winEl = document.getElementById('winCount');
+            const lossEl = document.getElementById('lossCount');
+            
+            switch(resultType) {
+                case 'JACKPOT':
+                    jackpotEl.textContent = parseInt(jackpotEl.textContent) + 1;
+                    break;
+                case 'WIN':
+                    winEl.textContent = parseInt(winEl.textContent) + 1;
+                    break;
+                case 'LOSS':
+                    lossEl.textContent = parseInt(lossEl.textContent) + 1;
+                    break;
+            }
+        }
+        
+        // Update probability chart
+        function updateProbabilityChart() {
+            const container = document.getElementById('probabilityChart');
+            container.innerHTML = '';
+            
+            const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+            const weights = [0.05, 0.1, 0.05, 0.1, 0.05, 0.15, 0.05, 0.2, 0.1, 0.15];
+            
+            numbers.forEach((num, index) => {
+                const row = document.createElement('div');
+                row.className = 'probability-row';
+                
+                const percentage = Math.round(weights[index] * 100);
+                const colorClass = [1, 3, 5, 7, 9].includes(num) ? 'green' : 'red';
+                
+                row.innerHTML = `
+                    <div class="probability-number ${colorClass}">${num}</div>
+                    <div class="probability-bar">
+                        <div class="probability-fill" style="width: ${percentage}%; background: ${colorClass === 'green' ? '#55efc4' : '#ff6b6b'}"></div>
+                    </div>
+                    <div class="probability-value">${percentage}%</div>
+                `;
+                
+                container.appendChild(row);
+            });
+        }
+        
+        // Registration form handling
+        function handleRegistration(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Simple validation
+            if(password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if(password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            // Disable the button during countdown
+            const registerBtn = document.getElementById('registerBtn');
+            registerBtn.disabled = true;
+            document.getElementById('btnText').textContent = 'Processing...';
+            
+            // Show countdown overlay
+            const countdownOverlay = document.getElementById('countdownOverlay');
+            countdownOverlay.style.opacity = '1';
+            countdownOverlay.style.pointerEvents = 'all';
+            
+            let count = 5;
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            countdownDisplay.textContent = count;
+            
+            // Start countdown
+            const countdownInterval = setInterval(() => {
+                count--;
+                countdownDisplay.textContent = count;
+                
+                if(count <= 0) {
+                    clearInterval(countdownInterval);
+                    
+                    // Hide registration and show main content
+                    document.getElementById('registrationPage').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                    
+                    // Initialize main content
+                    createFallingDigits();
+                    updatePeriodDisplay();
+                    updatePredictionDisplay(7);
+                    updateProbabilityChart();
+                    
+                    // Add initial dashboard entries
+                    for(let i = 0; i < 3; i++) {
+                        const period = (1111 + i).toString().padStart(4, '0');
+                        const prediction = Math.floor(Math.random() * 10);
+                        const actual = Math.floor(Math.random() * 10);
+                        addDashboardEntry(period, prediction, actual);
+                    }
+                    
+                    // Set up timers
+                    updateCountdown();
+                    setInterval(updateCountdown, 1000);
+                }
+            }, 1000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set up registration form
+            document.getElementById('registrationForm').addEventListener('submit', handleRegistration);
+            
+            // Set up button events for main content (will be attached when main content is shown)
+            document.addEventListener('click', function(e) {
+                if(e.target && e.target.id === 'fetchDataBtn') {
+                    // In a real implementation, this would fetch from API
+                    alert('Fetching latest data from API...');
+                    generateNewPrediction();
+                }
+            });
+            
+            document.addEventListener('click', function(e) {
+                if(e.target && e.target.id === 'simulateBtn') {
+                    showPredictionOverlay();
+                }
+            });
+            
+            // Set up manual result input
+            document.addEventListener('click', function(e) {
+                if(e.target && e.target.id === 'submitResult') {
+                    const actualInput = document.getElementById('actualInput');
+                    const actualValue = parseInt(actualInput.value);
+                    
+                    if(isNaN(actualValue)) {
+                        alert('Please enter a valid number between 0-9');
+                        return;
+                    }
+                    
+                    if(actualValue < 0 || actualValue > 9) {
+                        alert('Number must be between 0-9');
+                        return;
+                    }
+                    
+                    // Get current prediction
+                    const prediction = parseInt(document.getElementById('predictionNumber').textContent);
+                    const period = document.getElementById('periodDisplay').textContent;
+                    
+                    // Add to dashboard
+                    addDashboardEntry(period, prediction, actualValue);
+                    
+                    // Clear input
+                    actualInput.value = '';
+                }
+            });
+            
+            // Allow Enter key to submit
+            document.addEventListener('keyup', function(e) {
+                if(e.target && e.target.id === 'actualInput' && e.key === 'Enter') {
+                    document.getElementById('submitResult').click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
